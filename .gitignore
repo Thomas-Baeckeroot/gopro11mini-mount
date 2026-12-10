@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Synology Drive
+@eaDir/
+@SynoEAStream
+@SynoResource
+*_SynologyDriveConflict*
+
+# Local Claude Code settings
+.claude/
+
+# Local reference material, not redistributed
+gopro-hero-11-mini-mount-model_files/
+*.avif
