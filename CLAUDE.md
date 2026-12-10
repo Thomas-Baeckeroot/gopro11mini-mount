@@ -5,6 +5,15 @@ Boîtier TPU pour GoPro HERO11 Mini, fixé sur le support GoPro (3 doigts) du Na
 Fixation « 4 doigts » en haut : **doigt TPU | 2 pieds pliants GoPro | doigt TPU**.
 En cas de crash, la caméra est retenue à la fois par ses propres pieds et par le boîtier.
 
+## Caméra (celle de Thomas)
+- GoPro HERO11 Black Mini : 52.4 (l) × 51.2 (h) × 38 (p, objectif compris) mm.
+- D'origine, 2 paires de pieds pliants : dessous + dos. **La paire du dos a été démontée** (2026-12-11) : seule reste la paire du dessous. Ne pas prévoir de dégagement pour des pieds au dos.
+
+## Mise en place de la caméra (analyse du maillage, 2026-12-10)
+- Le boîtier est un « tube » : dos plein, dessus (2 découpes boutons), cadre avant (fenêtre objectif + visière), fond ; **ouvert à gauche et à droite (±y)**. La caméra remplit la section → elle ne peut entrer qu'en glissant selon y (le TPU se déforme pour la bosse de l'objectif), sans pouvoir basculer.
+- **Pieds dépliés, impossible** : ils butent sur le fond (plein pour |y| > 9.45) puis sur le doigt TPU.
+- Procédure prévue : glisser la caméra **pieds repliés**, puis **déplier les pieds à travers l'ouverture du fond** ; inverse pour retirer.
+
 ## Fichiers
 | Fichier | Rôle |
 |---|---|
@@ -46,8 +55,10 @@ Utiliser **M5 × 35 minimum (× 40 pour la marge) + écrou nylstop** côté ext�
 ## À vérifier (non confirmé)
 - **Position des pieds GoPro dépliés** : supposée identique aux doigts d'origine du boîtier (axe à 9.6 mm sous la caméra, 11.4 mm de la face arrière, centré). Si mesure différente → modifier `axe_sous_camera` / `axe_depuis_arriere` dans le `.scad`.
 - Sens de pliage des pieds GoPro supposé vers l'avant (+x) ; l'ouverture couvre x ∈ [-8, 16.5].
+  Introuvable en ligne (pas de CAO officielle ; modèles Cults3D/RenderHub peu fiables). Test proposé : fenêtre 24.5 × 18.9 mm découpée dans un carton ~1.5 mm, à 3.4 mm du bord arrière, centrée ; poser la caméra pieds repliés (dos sur le bord) et déplier à travers. Si ça frotte : agrandir `ouverture_x_arriere` / `ouverture_x_avant` (limites : paroi arrière -11.4, courbe avant 17.5–20.4) et/ou chanfreiner les bords.
 - Conseil : imprimer d'abord seulement les ~12 mm du bas (outil « Couper » du slicer) pour tester l'ajustement.
 
 ## Historique
 - 2026-11-22 : création (doigts 3.2 mm, écart 16.0) → révisé : écart 19.0 (mesure support 18.9), épaisseur 5.0, ouverture |y| ≤ 9.45 ; ajout du `.scad` + STL du corps.
 - 2026-12-10 : déplacé dans `~/Workspace/perso/gopro11mini-mount`, passage à OpenSCAD snapshot, `git init` + README/LICENSE, publication sur GitHub.
+- 2026-12-11 : pieds du dos démontés sur la caméra ; analyse de l'insertion (tube ouvert sur les côtés, pieds repliés puis dépliés par l'ouverture).
